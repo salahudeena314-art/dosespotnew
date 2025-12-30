@@ -26,6 +26,9 @@ func RegisterRoutes(router *gin.Engine, dosespotClient *client.DoseSpotClient) {
 
 	medicationHandler := handlers.NewMedicationHandler(dosespotClient)
 	router.GET("/dosespot/medications/search", medicationHandler.SearchMedications)
+
+	prescriptionHandler := handlers.NewPrescriptionHandler(dosespotClient)
+	router.POST("/dosespot/prescriptions", prescriptionHandler.CreatePrescription)
 }
 
 // healthHandler returns the health status of the API
