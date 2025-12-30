@@ -34,6 +34,10 @@ func RegisterRoutes(router *gin.Engine, dosespotClient *client.DoseSpotClient) {
 	router.GET("/dosespot/refills/pending", refillHandler.GetPendingRefills)
 	router.POST("/dosespot/refills/:refillId/approve", refillHandler.ApproveRefill)
 	router.POST("/dosespot/refills/:refillId/deny", refillHandler.DenyRefill)
+
+	medicationHistoryHandler := handlers.NewMedicationHistoryHandler(dosespotClient)
+	router.POST("/dosespot/medication-history/consent", medicationHistoryHandler.CreateConsent)
+	router.GET("/dosespot/medication-history", medicationHistoryHandler.GetMedicationHistory)
 }
 
 // healthHandler returns the health status of the API
