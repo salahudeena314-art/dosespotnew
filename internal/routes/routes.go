@@ -3,13 +3,20 @@ package routes
 import (
 	"net/http"
 
+	"dosespot-api/internal/client"
+	"dosespot-api/internal/handlers"
+
 	"github.com/gin-gonic/gin"
 )
 
 // RegisterRoutes sets up all API routes
-func RegisterRoutes(router *gin.Engine) {
+func RegisterRoutes(router *gin.Engine, dosespotClient *client.DoseSpotClient) {
 	// Health check endpoint
 	router.GET("/health", healthHandler)
+
+	// DoseSpot API endpoints
+	patientHandler := handlers.NewPatientHandler(dosespotClient)
+	router.POST("/dosespot/patients", patientHandler.CreatePatient)
 }
 
 // healthHandler returns the health status of the API
